@@ -15,6 +15,9 @@ http_server:
 external_timeouts:
   default:
     timeout: 5s
+  services:
+    analytic-service:
+      timeout: 300ms
 
 postgres:
   host: profile-postgres
@@ -47,4 +50,15 @@ redis_cluster:
   dial_timeout: 10s
   read_timeout: 3s
   write_timeout: 3s
-
+  
+  
+  circuit:
+    handlers:
+      - method: "/analytic_service.order.v1.AnalyticService/GetUserTaskCount"
+        enabled: true
+        max_requests: 10
+        timeout: 3s
+        interval: 10s
+        bucket_period: 5s
+        threshold_consecutive: 2
+        threshold_percentage: 30

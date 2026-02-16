@@ -2,7 +2,9 @@ package analytic
 
 import (
 	"context"
+	"errors"
 
+	"profile-service/internal/pkg/circuit"
 	analyticV1 "profile-service/internal/pkg/pb/external/analytic-service/analytic/v1"
 
 	"google.golang.org/grpc"
@@ -28,6 +30,10 @@ func (c *Client) GetUserTaskCount(ctx context.Context, userID int64) (uint64, er
 	response, err := c.external.GetUserTaskCount(ctx, &analyticV1.GetUserTaskCountRequest{
 		UserId: userID,
 	})
+	if errors.Is(err, circuit.ErrCircuitIsOpen) {
+		return 0, nil
+	}
+
 	if err != nil {
 		return 0, err
 	}
