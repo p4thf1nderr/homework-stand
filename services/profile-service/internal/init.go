@@ -215,7 +215,9 @@ func (a *App) initGrpcConn(_ context.Context) error {
 			grpc.WithTransportCredentials(insecure.NewCredentials()),
 			grpc.WithChainUnaryInterceptor(
 				intercept.SetClientNameInterceptor(config.AppName),
+				// retry.NewRetry(config.Instance().Retry).UnaryClientInterceptor(),
 			),
+			// grpc.WithDisableRetry(),
 		)
 
 		if err != nil {

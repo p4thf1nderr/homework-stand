@@ -8,6 +8,8 @@ import (
 	"sync"
 
 	"github.com/ilyakaznacheev/cleanenv"
+
+	"profile-service/internal/pkg/retry"
 )
 
 const (
@@ -31,6 +33,7 @@ type Config struct {
 
 	Graceful Graceful          `yaml:"graceful"`
 	Targets  map[string]string `yaml:"service"`
+	Retry    retry.Config      `yaml:"retry"`
 }
 
 func Instance() *Config {

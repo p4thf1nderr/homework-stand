@@ -19,7 +19,7 @@ type Record struct {
 }
 
 func main() {
-	file := "./load/report.phout"
+	file := "./report.phout"
 	f, err := os.Open(file)
 	if err != nil {
 		panic(err)
